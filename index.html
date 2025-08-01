@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Bouquet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="night-sky"></canvas>
+    <audio id="smile-audio" src="die_with_a_smile.mp3"></audio>
+
+    <div class="center-container">
+        <h1>Pick Any 5 Flowers</h1>
+        <div id="flower-gallery"></div>
+        <h2>Your Bouquet</h2>
+        <div id="bouquet"></div>
+        <button id="finish-btn">Finish Bouquet</button>
+
+        <div id="message" style="display:none;">
+            💐<br>Do you love me too?<br>
+            <button id="heart-btn" class="emotion-btn">❤️</button>
+            <button id="break-btn" class="emotion-btn">💔</button>
+        </div>
+
+
+        <div id="heartbreak-confirm" style="display:none; text-align:center; margin-top: 24px;">
+            <div style="font-size: 1.8em; color: #fa9ae6; margin-bottom: 1rem;">Are you sure?</div>
+            <button id="yes-btn" class="emotion-btn" style="color: #823038;">Yes</button>
+            <button id="no-btn" class="emotion-btn" style="color: #fd2a7b; margin-left: 1rem;">No, I think I love You 🥰
+            </button>
+        </div>
+
+        <div id="cute-confirmation"
+            style="display:none; text-align:center; position: fixed; top:50%; left:50%; transform: translate(-50%, -50%);
+           background-color: rgba(16,10,41,0.9); padding: 2rem 3rem; border-radius: 16px; box-shadow: 0 0 20px 5px #fa9ae6; z-index: 1000; color: #fa9ae6;">
+            <div style="font-size: 1.8em; margin-bottom: 1.2rem;">But I am really cute 🥺, are you sure you don't love
+                👉👈
+                me?
+            </div>
+            <button id="cute-yes-btn" class="emotion-btn" style="color: #823038; margin-right: 1rem;">Yes</button>
+            <button id="cute-no-btn" class="emotion-btn" style="color: #fd2a7b;">No</button>
+        </div>
+
+        <!-- New popup for swapped Yes button functionality -->
+        <div id="love-popup" style="
+          display: none;
+          position: fixed;
+          top: 40%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background-color: rgba(16,10,41,0.9);
+          padding: 2rem 3rem;
+          border-radius: 16px;
+          box-shadow: 0 0 20px 5px #fa9ae6;
+          z-index: 1100;
+          color: #fa9ae6;
+          text-align: center;
+          min-width: 280px;
+        ">
+            <div style="font-size: 1.6em; margin-bottom: 1.5rem;">After thinking so much, do you still think you don't
+                love me? 😶</div>
+            <button id="yes-love-btn" class="emotion-btn"
+                style="color: #823038; min-width: 80px; position: relative;">Yes, I don't love you 😠</button>
+            <button id="no-love-btn" class="emotion-btn"
+                style="color: #fd2a7b; margin-right: 1rem; min-width: 120px;">Okay fine , I
+                agree I love
+                you 😮‍💨😘 </button>
+        </div>
+
+        <div id="final-popup"
+            style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+          background: rgba(16,10,41,0.92); border-radius: 18px; box-shadow:0 0 28px #fa9ae6; padding:2.5rem 2rem; z-index:9999; text-align:center;">
+            <img id="final-img" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Cute love"
+                style="max-width:220px; display:block; margin:0 auto 1.2rem auto; border-radius:19px;">
+            <button id="sorry-btn" class="emotion-btn"
+                style="display:block; margin: 1.5em auto 0 auto; color:#fd2a7b; font-weight:bold; font-size:2em;">
+                Sorry Love, No other option then loving me 😼
+            </button>
+        </div>
+
+
+
+        <script src="script.js"></script>
+</body>
+
+
+</html>

@@ -1,0 +1,224 @@
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: transparent;
+    /* Canvas provides the background */
+    color: #f7ebfe;
+    /* very light violet/white for great contrast */
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.center-container {
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive heading styles */
+h1,
+h2 {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #c2b6ee;
+    text-shadow: 0 2px 8px #010106d0, 0 0px 1px #fff2;
+}
+
+/* Flower gallery styling */
+#flower-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 18px 0 24px 0;
+}
+
+#flower-gallery .flower {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.15s, box-shadow 0.3s;
+    filter: drop-shadow(0 0 4px #380a3fdd);
+    background: #181726;
+    box-shadow: 0 1px 14px 2px #01010666;
+}
+
+#flower-gallery .flower:hover {
+    transform: scale(1.13) rotate(-3deg);
+    box-shadow: 0 0 18px 6px #d1aaf788;
+}
+
+/* Bouquet area, centered & prominent */
+#bouquet {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 14px;
+    margin-bottom: 20px;
+}
+
+#bouquet .flower {
+    width: 60px;
+    height: 60px;
+    border: 3px dashed #afa5e0;
+    border-radius: 50%;
+    box-shadow: 0 0 18px 4px #0a0a1825;
+    background: #181726cf;
+    padding: 8px;
+    /* Add this for inner margin */
+    box-sizing: border-box;
+    /* So padding doesn't add to overall size */
+    transition: transform 0.16s;
+    object-fit: contain;
+    /* Ensures image won't stretch/crop */
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(-5deg);
+    }
+
+    50% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+}
+
+#bouquet .flower.selected {
+    outline: 3px solid #f48fb1;
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+#finish-btn {
+    display: none;
+    margin: 24px auto;
+    padding: 0.7em 2.2em;
+    font-size: 1.18em;
+    color: #fff;
+    background: linear-gradient(90deg, #a98ff7 30%, #7e62ce 90%);
+    border: none;
+    border-radius: 22px;
+    box-shadow: 0 3px 18px #7040bd70;
+    cursor: pointer;
+    transition: background 0.24s, box-shadow 0.2s;
+}
+
+#finish-btn:hover {
+    background: linear-gradient(90deg, #e3a2ff 30%, #45248e 99%);
+    box-shadow: 0 7px 29px #cfc3ff99;
+}
+
+/* Message box for finale */
+#message {
+    margin-top: 38px;
+    font-size: 2em;
+    color: #fa9ae6;
+    border-radius: 22px;
+    box-shadow: 0 4px 28px #210826bc;
+    padding: 1em 2em;
+    animation: pop 0.9s cubic-bezier(.7, 1.8, .9, 1.49);
+    display: none;
+    text-align: center;
+    background: rgba(16, 10, 41, .3);
+    /* 0.5 for 50% opacity */
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    85% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Extra: Make everything nicely responsive on mobile */
+@media (max-width: 600px) {
+    #bouquet .flower {
+        width: 65px;
+        height: 65px;
+    }
+
+    #flower-gallery .flower {
+        width: 34px;
+        height: 34px;
+    }
+
+    #message {
+        font-size: 1.15em;
+    }
+}
+
+#night-sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    display: block;
+    background: radial-gradient(ellipse at 50% 30%, #24243e 65%, #010106 100%);
+    pointer-events: none;
+    /* allows clicking "through" the canvas */
+}
+
+.emotion-btn {
+    font-size: 1.6em;
+    /* smaller size */
+    margin: 16px 12px 0 12px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0.15em 0.30em;
+    /* less padding */
+    color: #fd2a7b;
+    transition: background 0.3s;
+    user-select: none;
+}
+
+#break-btn {
+    color: #823038;
+}
+
+.emotion-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@keyframes zoom {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.13);
+    }
+
+    60% {
+        transform: scale(0.93);
+    }
+}
+
+.zoom {
+    animation: zoom 1s ease-in-out infinite;
+    display: inline-block;
+}
